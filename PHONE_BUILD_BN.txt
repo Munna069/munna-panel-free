@@ -1,0 +1,11 @@
+ফোন থেকে APK build করার নিয়ম (GitHub Actions):
+
+1. GitHub অ্যাকাউন্টে লগইন করে New repository তৈরি করুন; নাম দিন munna-panel এবং Public বা Private রাখুন।
+2. এই ZIP Extract করুন। ভিতরের munna-panel ফোল্ডারের সব ফাইল/ফোল্ডার (app, .github, build.gradle.kts, settings.gradle.kts ইত্যাদি) repository-র root-এ upload করুন। .github ফোল্ডারটিও upload করতে হবে।
+3. সব ফাইল main branch-এ commit করুন।
+4. Repository-তে Actions tab খুলুন। প্রথমবার workflow চালানোর অনুমতি চাইলে I understand my workflows, go ahead and enable them নির্বাচন করুন।
+5. Build Munna Panel APK workflow নির্বাচন করে Run workflow চাপুন।
+6. Build শেষ হলে workflow run খুলে Artifacts অংশ থেকে munnapenel-debug-apk download করুন।
+7. ZIP extract করে app-debug.apk ইনস্টল করুন। Android-এ browser/files app-কে Install unknown apps permission দিতে হতে পারে। শুধু নিজের তৈরি APK-ই install করুন।
+
+নোট: GitHub-এ ফাইল upload করার সময় hidden .github/workflows/android-apk.yml ফাইলটি বাদ পড়লে workflow দেখা যাবে না। GitHub-এর web upload UI-তে hidden folder upload না হলে GitHub mobile browser-এ Desktop site চালু করে folder upload করুন, অথবা github.dev/ git client ব্যবহার করুন।
